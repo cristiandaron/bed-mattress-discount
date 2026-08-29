@@ -16,7 +16,6 @@ const PRODUCT_DISCOUNTS = {
   "gid://shopify/Product/9322220618013": 1000, // Madrass Sweet Dream GOLD - 120x200 - 14CM
   "gid://shopify/Product/10332628189469": 1000, // HULDA Memoryskummadrass 120x200x16 (replaces the above, which is out of stock)
   "gid://shopify/Product/9322222715165": 1000, // Madrass Sweet Dream GOLD - 90x190 - 14CM
-  "gid://shopify/Product/9322245095709": 1000, // Owly Madrass 90x200 Sweet Dream GOLD - 14 cm
   "gid://shopify/Product/10068829929757": 1000, // Royal 120x200 - 15cm skum-kokos madrass
   "gid://shopify/Product/10068858536221": 1000, // Royal 140x200 - 15cm skum-kokos madrass
   "gid://shopify/Product/10148975378717": 1000, // Madrass Sweet Dream GOLD - 140x200 - 14CM
@@ -31,6 +30,13 @@ const PRODUCT_DISCOUNTS = {
   "gid://shopify/Product/9713954816285": 500, // Madrass Bacic - 80x150x8 cm
   "gid://shopify/Product/9872531194141": 500, // Madrass Bacic - 80x180x8 cm
   "gid://shopify/Product/9167742992669": 500, // Owly Babymadrass 60x120
+  // TEMPORARY (2026-08-29 -> 2026-09-12): Owly Madrass 90x200 is nearly out of stock, so Jarl cut
+  // its bundle saving from 1000 kr to 500 kr for two weeks. It is the bundled mattress for most of
+  // the 90x200 beds, so this halves the saving across that whole range. REVERT on 2026-09-12: move
+  // this line back to the 1000 kr group above AND flip the same id back in the theme's
+  // snippets/bundle-discount-map.liquid (drommerom-no) — the two must always agree, or the price
+  // shown on the product page is not the price charged at checkout.
+  "gid://shopify/Product/9322245095709": 500, // Owly Madrass 90x200 Sweet Dream GOLD - 14 cm
   // 500 kr off — sovesofa add-ons for the two Gamer ULTIMATE loftsenger. Not mattresses, but
   // they bundle the same way, so they use the same mechanism.
   "gid://shopify/Product/9167776219421": 500, // Sovesofa til Gamer ULTIMATE loftseng 90x200
