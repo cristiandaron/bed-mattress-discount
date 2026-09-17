@@ -14,7 +14,6 @@ import { DiscountApplicationStrategy } from "../generated/api";
 const PRODUCT_DISCOUNTS = {
   // 1000 kr off
   "gid://shopify/Product/9322220618013": 1000, // Madrass Sweet Dream GOLD - 120x200 - 14CM
-  "gid://shopify/Product/10332628189469": 1000, // HULDA Memoryskummadrass 120x200x16 (replaces the above, which is out of stock)
   "gid://shopify/Product/9322222715165": 1000, // Madrass Sweet Dream GOLD - 90x190 - 14CM
   "gid://shopify/Product/10068829929757": 1000, // Royal 120x200 - 15cm skum-kokos madrass
   "gid://shopify/Product/10068858536221": 1000, // Royal 140x200 - 15cm skum-kokos madrass
@@ -42,6 +41,20 @@ const PRODUCT_DISCOUNTS = {
   "gid://shopify/Product/9167776219421": 500, // Sovesofa til Gamer ULTIMATE loftseng 90x200
   "gid://shopify/Product/9322220028189": 500, // Sovesofa til Gamer ULTIMATE loftseng 120x200
 };
+
+/**
+ * Products that are in Bed Collection but are NOT beds, and are not in PRODUCT_DISCOUNTS either,
+ * so they must be kept from triggering the discount explicitly.
+ *
+ * HULDA stood in for Sweet Dream GOLD 120x200 in every 120x200 bundle from 2026-07-31 to
+ * 2026-09-14 and was discounted 1000 kr here. Since the theme went back to Sweet Dream GOLD, HULDA
+ * gets no bundle discount (Jarl, 2026-09-17: a customer still got 1000 kr off a HULDA bought with
+ * an OTIS bed). It is vendor "Drømmerom", so without this entry a HULDA in the cart would count as
+ * a bed and unlock the discount on any other mattress bought with it.
+ */
+const NOT_A_BED = new Set([
+  "gid://shopify/Product/10332628189469", // HULDA Memoryskummadrass 120x200x16
+]);
 
 /** @type {FunctionRunResult} */
 const NO_DISCOUNT = {
@@ -71,14 +84,16 @@ export function run(input) {
   // Bed Collection is a smart collection on Vendor != "Madrass", so it holds everything that
   // isn't vendor-tagged as a mattress. That used to be a safe stand-in for "is a bed" because
   // every discounted product had vendor "Madrass" and so was outside the collection. That no
-  // longer holds: HULDA is vendor "Drømmerom" and the two sovesofa add-ons are vendor "Trasman",
-  // so all three are IN Bed Collection. Without this guard a cart containing only a HULDA would
-  // satisfy the trigger by itself and hand out 1000 kr off with no bed bought at all.
+  // longer holds: the two sovesofa add-ons are vendor "Trasman" and HULDA is vendor "Drømmerom",
+  // so all three are IN Bed Collection. Without this guard a cart containing only a sovesofa would
+  // satisfy the trigger by itself and hand out 500 kr off with no bed bought at all. HULDA is no
+  // longer discounted, so it is kept out of the trigger through NOT_A_BED instead.
   const hasBed = lines.some(
     (line) =>
       isVariant(line) &&
       line.merchandise.product.inBedCollection &&
-      !PRODUCT_DISCOUNTS[line.merchandise.product.id]
+      !PRODUCT_DISCOUNTS[line.merchandise.product.id] &&
+      !NOT_A_BED.has(line.merchandise.product.id)
   );
   if (!hasBed) {
     return NO_DISCOUNT;
