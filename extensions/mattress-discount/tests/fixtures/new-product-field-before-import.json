@@ -1,0 +1,60 @@
+{
+  "payload": {
+    "export": "run",
+    "target": "purchase.product-discount.run",
+    "input": {
+      "discountNode": {
+        "configuration": null
+      },
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/1",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "id": "gid://shopify/Product/9322217734429",
+                "inBedCollection": true,
+                "bundleDiscount": null
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/2",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "id": "gid://shopify/Product/3333",
+                "inBedCollection": true,
+                "bundleDiscount": {
+                  "value": "500"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "output": {
+      "discountApplicationStrategy": "ALL",
+      "discounts": [
+        {
+          "targets": [
+            {
+              "cartLine": {
+                "id": "gid://shopify/CartLine/2"
+              }
+            }
+          ],
+          "message": "Madrassrabatt – 500 kr",
+          "value": {
+            "fixedAmount": {
+              "amount": "500.00",
+              "appliesToEachItem": true
+            }
+          }
+        }
+      ]
+    }
+  }
+}

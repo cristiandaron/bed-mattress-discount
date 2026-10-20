@@ -1,0 +1,75 @@
+{
+  "payload": {
+    "export": "run",
+    "target": "purchase.product-discount.run",
+    "input": {
+      "discountNode": {
+        "configuration": {
+          "jsonValue": {
+            "productFieldsOnly": true
+          }
+        }
+      },
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/1",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "id": "gid://shopify/Product/9322217734429",
+                "inBedCollection": true,
+                "bundleDiscount": null
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/2",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "id": "gid://shopify/Product/9322220618013",
+                "inBedCollection": false,
+                "bundleDiscount": null
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/3",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "id": "gid://shopify/Product/3333",
+                "inBedCollection": false,
+                "bundleDiscount": {
+                  "value": "750"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "output": {
+      "discountApplicationStrategy": "ALL",
+      "discounts": [
+        {
+          "targets": [
+            {
+              "cartLine": {
+                "id": "gid://shopify/CartLine/3"
+              }
+            }
+          ],
+          "message": "Madrassrabatt – 750 kr",
+          "value": {
+            "fixedAmount": {
+              "amount": "750.00",
+              "appliesToEachItem": true
+            }
+          }
+        }
+      ]
+    }
+  }
+}

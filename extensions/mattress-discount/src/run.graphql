@@ -1,4 +1,11 @@
 query RunInput {
+  # Written by the dashboard on the discount page once it has copied STARTING_DISCOUNTS (run.js)
+  # onto the products. Until then, products without a "Pakke – rabatt" field use that list.
+  discountNode {
+    configuration: metafield(namespace: "$app", key: "function-configuration") {
+      jsonValue
+    }
+  }
   cart {
     lines {
       id
@@ -12,6 +19,11 @@ query RunInput {
             inBedCollection: inAnyCollection(
               ids: ["gid://shopify/Collection/659195199773"]
             )
+            # "Pakke – rabatt (kr)": NOK off each item when bought with a bed. Any value, 0
+            # included, marks the product as a bundle add-on, so it never counts as the bed.
+            bundleDiscount: metafield(namespace: "custom", key: "bundle_discount") {
+              value
+            }
           }
         }
       }

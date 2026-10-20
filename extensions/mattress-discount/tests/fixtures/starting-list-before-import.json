@@ -1,0 +1,85 @@
+{
+  "payload": {
+    "export": "run",
+    "target": "purchase.product-discount.run",
+    "input": {
+      "discountNode": {
+        "configuration": null
+      },
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/1",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "id": "gid://shopify/Product/9322217734429",
+                "inBedCollection": true,
+                "bundleDiscount": null
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/2",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "id": "gid://shopify/Product/9322220618013",
+                "inBedCollection": false,
+                "bundleDiscount": null
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/3",
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "id": "gid://shopify/Product/9614564163869",
+                "inBedCollection": false,
+                "bundleDiscount": null
+              }
+            }
+          }
+        ]
+      }
+    },
+    "output": {
+      "discountApplicationStrategy": "ALL",
+      "discounts": [
+        {
+          "targets": [
+            {
+              "cartLine": {
+                "id": "gid://shopify/CartLine/2"
+              }
+            }
+          ],
+          "message": "Madrassrabatt – 1000 kr",
+          "value": {
+            "fixedAmount": {
+              "amount": "1000.00",
+              "appliesToEachItem": true
+            }
+          }
+        },
+        {
+          "targets": [
+            {
+              "cartLine": {
+                "id": "gid://shopify/CartLine/3"
+              }
+            }
+          ],
+          "message": "Madrassrabatt – 500 kr",
+          "value": {
+            "fixedAmount": {
+              "amount": "500.00",
+              "appliesToEachItem": true
+            }
+          }
+        }
+      ]
+    }
+  }
+}

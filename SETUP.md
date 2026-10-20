@@ -65,14 +65,30 @@ Then **deactivate the old "Madrassrabatt" Buy X Get Y discounts** so they don't 
 - mattress only (no bed) -> no discount                     ✅
 - 1 bed + 3 mattresses  -> all three show -1000 kr          ✅
 
-## Notes / things to tune
+## Bundle dashboard (2026-10)
 
-- **Amount:** change `MATTRESS_DISCOUNT` in `run.js`.
-- **Per-unit vs per-line:** `appliesToEachItem: true` applies 1000 kr to each
-  entitled mattress item. Verify behavior if a customer buys qty 2 of one mattress.
-- **Trigger breadth:** Bed Collection = "Vendor != Madrass", so ANY non-mattress
-  item triggers it. To restrict to real bed frames, point `inAnyCollection` at a
-  tighter collection ID in `run.graphql`.
-- **Tiers (500/1000):** to mirror the old 500 kr tier, either add a second
-  discount/function targeting a different bed/mattress group, or branch inside
-  `run.js` on collection membership.
+Nothing is hardcoded any more. Admin → Discounts → the Bed + Mattress discount shows a dashboard:
+
+- **Pakkerabatt per produkt**: kr off each item of a mattress/add-on when bought with a bed.
+  Stored on the product as `custom.bundle_discount` ("Pakke – rabatt (kr)"). The discount
+  function (checkout) and the theme's `snippets/bundle-discount-map.liquid` (product page) both
+  read it, so the two can no longer drift apart. Any value, 0 included, also stops that product
+  from counting as the bed that unlocks the discount.
+- **Senger og pakker**: which mattress (+ optional extra product, with quantities) each bed is
+  sold with. Stored as the theme's existing Pakke fields (`custom.bundle_mattress`, `_qty`,
+  `custom.bundle_extra`, `_qty`). Beds without these fields still use the list in the theme's
+  `snippets/bundle-map.liquid`.
+
+The app needs `write_products` for this, so the store must approve the new scope after deploy.
+
+### First rollout (order matters)
+
+1. `shopify app deploy`, then approve the scope update in the store admin.
+2. Open the discount, click **Importer** in the dashboard, then the page's **Save**. This copies
+   `STARTING_DISCOUNTS` (run.js) onto the products and flags the discount so the function reads
+   only the product fields from then on.
+3. Only now publish the theme change to `snippets/bundle-discount-map.liquid`: it reads only the
+   product field, so publishing it before step 2 would show no saving on the product page.
+
+Until step 2 the function charges exactly what it did before, so there is no gap.
+

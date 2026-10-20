@@ -1,5 +1,66 @@
 {
   "name": "Bed + Mattress discount",
-  "description": "Gives a per-mattress discount (500 or 1000 kr off, per the product list in the function) when at least one bed (any product in the Bed Collection) is in the cart. Amounts are set in code — to change them, edit the function. Just set a title, dates, and activate.",
-  "title": "Bed + Mattress discount"
+  "description": "Gives a bundle saving on mattresses and other add-ons when a bed is in the cart. Manage the savings and which mattress each bed is sold with from the dashboard on the discount page.",
+  "title": "Bed + Mattress discount",
+  "loading": "Loading bundles…",
+  "save": "Save bundles",
+  "unsaved": {
+    "one": "{{count}} unsaved change",
+    "other": "{{count}} unsaved changes"
+  },
+  "undo": "Undo",
+  "remove": "Remove",
+  "badge": {
+    "new": "New",
+    "removed": "Will be removed"
+  },
+  "status": {
+    "DRAFT": "Draft",
+    "ARCHIVED": "Archived",
+    "UNLISTED": "Unlisted"
+  },
+  "notice": {
+    "saved": "Saved. Product pages and checkout use the new values right away."
+  },
+  "error": {
+    "load": "Could not load the bundles: {{message}}",
+    "save": "Could not save: {{message}}",
+    "import": "Could not import the starting list: {{message}}",
+    "amount": "Enter a whole number of kroner (0 or more) for {{title}}.",
+    "noMattress": "Choose a mattress for {{title}}, or remove the bed from the list.",
+    "qty": "Quantities for {{title}} must be whole numbers, 1 or more."
+  },
+  "addons": {
+    "heading": "Bundle saving per product",
+    "help": "Kroner off each item when it is bought together with a bed. The product page and checkout both use this amount. 0 means no saving.",
+    "empty": "No products have a bundle saving yet.",
+    "starting": "Starting list",
+    "amount": "Saving per item",
+    "add": "Add products"
+  },
+  "import": {
+    "heading": "Import the current savings first",
+    "body": "These savings are still built into the app. Import them once to store them on each product, so they can be edited here.",
+    "button": "Import",
+    "pendingHeading": "Click Save at the top of the page to finish",
+    "pendingBody": "The savings are now on the products. Saving the discount tells checkout to use them."
+  },
+  "beds": {
+    "heading": "Beds and their bundle",
+    "help": "The mattress (and optional extra product) offered with each bed on its product page. Removing a bed here makes it fall back to the theme's built-in list.",
+    "search": "Search beds",
+    "add": "Add beds",
+    "empty": "No beds have a bundle set here yet.",
+    "remove": "Remove bundle",
+    "mattress": "Mattress",
+    "chooseMattress": "Choose mattress",
+    "extra": "Extra product (optional)",
+    "chooseExtra": "Choose extra product",
+    "clearExtra": "Clear",
+    "qty": "Quantity",
+    "noDiscount": "{{title}} has no bundle saving, so the customer pays full price for it.",
+    "saving": "Bundle saving: {{amount}}",
+    "pickFirst": "Choose a mattress to see the saving.",
+    "copyFrom": "Copy bundle from…"
+  }
 }

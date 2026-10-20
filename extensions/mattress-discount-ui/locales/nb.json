@@ -1,0 +1,66 @@
+{
+  "name": "Seng + madrass-rabatt",
+  "description": "Gir pakkerabatt på madrasser og tilleggsprodukter når en seng ligger i handlekurven. Rabattene og hvilken madrass hver seng selges med styres fra oversikten på rabattsiden.",
+  "title": "Seng + madrass-rabatt",
+  "loading": "Laster pakker…",
+  "save": "Lagre pakker",
+  "unsaved": {
+    "one": "{{count}} endring er ikke lagret",
+    "other": "{{count}} endringer er ikke lagret"
+  },
+  "undo": "Angre",
+  "remove": "Fjern",
+  "badge": {
+    "new": "Ny",
+    "removed": "Fjernes"
+  },
+  "status": {
+    "DRAFT": "Utkast",
+    "ARCHIVED": "Arkivert",
+    "UNLISTED": "Skjult"
+  },
+  "notice": {
+    "saved": "Lagret. Produktsidene og kassen bruker de nye verdiene med en gang."
+  },
+  "error": {
+    "load": "Kunne ikke laste pakkene: {{message}}",
+    "save": "Kunne ikke lagre: {{message}}",
+    "import": "Kunne ikke importere startlisten: {{message}}",
+    "amount": "Skriv inn et helt antall kroner (0 eller mer) for {{title}}.",
+    "noMattress": "Velg en madrass for {{title}}, eller fjern sengen fra listen.",
+    "qty": "Antall for {{title}} må være et helt tall, 1 eller mer."
+  },
+  "addons": {
+    "heading": "Pakkerabatt per produkt",
+    "help": "Kroner i rabatt per stk. når produktet kjøpes sammen med en seng. Både produktsiden og kassen bruker dette beløpet. 0 betyr ingen rabatt.",
+    "empty": "Ingen produkter har pakkerabatt ennå.",
+    "starting": "Startliste",
+    "amount": "Rabatt per stk.",
+    "add": "Legg til produkter"
+  },
+  "import": {
+    "heading": "Importer dagens rabatter først",
+    "body": "Disse rabattene ligger fortsatt inne i appen. Importer dem én gang, så lagres de på hvert produkt og kan endres her.",
+    "button": "Importer",
+    "pendingHeading": "Klikk Lagre øverst på siden for å fullføre",
+    "pendingBody": "Rabattene ligger nå på produktene. Når rabatten lagres, bruker kassen dem."
+  },
+  "beds": {
+    "heading": "Senger og pakker",
+    "help": "Madrassen (og eventuelt et ekstra produkt) som tilbys med hver seng på produktsiden. Fjerner du en seng her, bruker den temaets innebygde liste igjen.",
+    "search": "Søk etter seng",
+    "add": "Legg til senger",
+    "empty": "Ingen senger har pakke her ennå.",
+    "remove": "Fjern pakke",
+    "mattress": "Madrass",
+    "chooseMattress": "Velg madrass",
+    "extra": "Ekstra produkt (valgfritt)",
+    "chooseExtra": "Velg ekstra produkt",
+    "clearExtra": "Fjern",
+    "qty": "Antall",
+    "noDiscount": "{{title}} har ingen pakkerabatt, så kunden betaler full pris for den.",
+    "saving": "Pakkerabatt: {{amount}}",
+    "pickFirst": "Velg en madrass for å se rabatten.",
+    "copyFrom": "Kopier pakke fra…"
+  }
+}
