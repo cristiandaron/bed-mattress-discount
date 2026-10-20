@@ -273,9 +273,10 @@ function App() {
       const pending = addons.filter((a) => a.starting);
       await setMetafields(pending.map((a) => field(a.id, "discount", STARTING_DISCOUNTS[a.id])));
       const value = JSON.stringify({ ...savedConfig, productFieldsOnly: true });
-      if (shopify.data.id) {
+      const discountId = discountGid();
+      if (discountId) {
         await setMetafields([
-          { ownerId: shopify.data.id, namespace: "$app", key: CONFIG_KEY, type: "json", value },
+          { ownerId: discountId, namespace: "$app", key: CONFIG_KEY, type: "json", value },
         ]);
         setImportedNow(true);
       } else {
@@ -579,6 +580,15 @@ function ProductLabel({ product, t, children }) {
       {children}
     </s-stack>
   );
+}
+
+/** The discount's Admin API id. The admin hands the extension a bare number, e.g. "1787516518685". */
+function discountGid() {
+  const id = String(shopify.data.id ?? "");
+  if (!id) return "";
+  if (id.startsWith("gid://")) return id;
+  const node = shopify.discounts.discountMethod.value === "code" ? "DiscountCodeNode" : "DiscountAutomaticNode";
+  return `gid://shopify/${node}/${id}`;
 }
 
 async function pickProducts(multiple) {
